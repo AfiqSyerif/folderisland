@@ -81,7 +81,8 @@ nav{display:flex;align-items:center;gap:20px;min-height:68px;flex-wrap:wrap}
 .step p{margin:0;color:var(--mut)}
 /* scenes */
 .sand{background:var(--sand)}
-.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
+@media(max-width:980px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .scard{font:inherit;color:inherit;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px 10px 16px;cursor:pointer;display:flex;flex-direction:column;gap:4px}
 .scard canvas{width:100%;aspect-ratio:16/10;border-radius:10px;display:block;margin-bottom:10px}
 .scard b{font-size:18px;display:flex;justify-content:space-between;gap:8px;align-items:center;padding:0 6px}
@@ -125,12 +126,12 @@ footer{padding:28px 0 40px;color:var(--mut);font-size:14px;display:flex;flex-wra
         <h1 data-t="h1">Every icon on your desktop gets its own island.</h1>
       </div>
       <div>
-        <p class="lead" data-t="lead">folderisland reads where your icons sit and grows a scene around them: sand, reefs, clouds or raked gravel. Move an icon and the island follows.</p>
+        <p class="lead" data-t="lead">folderisland reads where your icons sit and grows a scene around them: jungle islands, snowy mountains, rice terraces or raked gravel. Move an icon and the island follows.</p>
         <div class="cta">
           <a class="btn pri dl-btn" href="#download" data-os="mac"><span data-t="dlMac">Download for Mac</span></a>
           <a class="btn ghost dl-btn" href="#download" data-os="win"><span data-t="dlWin">Download for Windows</span></a>
         </div>
-        <div class="meta" data-t="meta">Free · all 6 scenes · no account</div>
+        <div class="meta" data-t="meta">Free · all 10 scenes · no account</div>
       </div>
     </div>
     <div class="desk" id="desk">
@@ -156,7 +157,7 @@ footer{padding:28px 0 40px;color:var(--mut);font-size:14px;display:flex;flex-wra
 
 <section class="band sand" id="scenes">
   <div class="in">
-    <h2 data-t="scH">Six scenes, each drawn for your layout</h2>
+    <h2 data-t="scH">Ten scenes, each drawn for your layout</h2>
     <p class="sub" data-t="scSub">The same icons give a different picture in every scene, and a new seed reshapes every coastline. Click one to try it above.</p>
     <div class="grid" id="grid"></div>
   </div>
@@ -208,21 +209,21 @@ footer{padding:28px 0 40px;color:var(--mut);font-size:14px;display:flex;flex-wra
 {
 /* ---------- text ---------- */
 const L={
-en:{navScenes:'Scenes',navFeatures:'Features',navFaq:'FAQ',h1:'Every icon on your desktop gets its own island.',lead:'folderisland reads where your icons sit and grows a scene around them: sand, reefs, clouds or raked gravel. Move an icon and the island follows.',dlMac:'Download for Mac',dlWin:'Download for Windows',meta:'Free · all 6 scenes · no account',mFile:'File',mEdit:'Edit',mView:'View',hint:'Drag an icon to move its island',
+en:{navScenes:'Scenes',navFeatures:'Features',navFaq:'FAQ',h1:'Every icon on your desktop gets its own island.',lead:'folderisland reads where your icons sit and grows a scene around them: jungle islands, snowy mountains, rice terraces or raked gravel. Move an icon and the island follows.',dlMac:'Download for Mac',dlWin:'Download for Windows',meta:'Free · all 10 scenes · no account',mFile:'File',mEdit:'Edit',mView:'View',hint:'Drag an icon to move its island',
 howH:'Three steps, about a minute',howSub:'No account and no setup screens. It runs quietly in the background.',s1h:'Install it',s1p:'Drag it to Applications on Mac, or run the installer on Windows.',s2h:'Share icon positions',s2p:'It asks for where icons sit, nothing else. File names and contents never leave your computer.',s3h:'Pick a scene',s3p:"The scene grows in around your icons in about half a second, at your screen's full resolution.",
-scH:'Six scenes, each drawn for your layout',scSub:'The same icons give a different picture in every scene, and a new seed reshapes every coastline. Click one to try it above.',
+scH:'Ten scenes, each drawn for your layout',scSub:'The same icons give a different picture in every scene, and a new seed reshapes every coastline. Click one to try it above.',
 ftH:'Small, private and quick',ftSub:'Built to sit in the background without you noticing it, until you look at your desktop.',f1h:'Follows your icons',f1p:'Checks every few seconds. When an icon moves, the scene is regrown around its new spot.',f2h:'Positions only',f2p:'It reads coordinates, never file names or contents. Nothing is uploaded.',f3h:'Full resolution',f3p:'Rendered for your exact screen size, so Retina and 4K stay sharp.',f4h:'Mac and Windows',f4p:'One engine on both. Your scenes look the same on each.',f5h:'Starts at login',f5p:'Turn it on once and it keeps your wallpaper up to date by itself.',f6h:'Endless variations',f6p:'Change the seed or the island size to get a fresh coastline whenever you like.',
 fqH:'Questions',q0:'Is it really free?',a0:'Yes. Every scene, on Mac and Windows, with no account, no trial and no ads.',q1:'Can it see my files?',a1:'No. It asks the system only for the x and y position of each desktop icon. Names, contents and everything else stay where they are.',q6:'macOS says it cannot check the app. Is it safe?',a6:'The app is free and not sold through the App Store, so macOS asks you to confirm the first time. Right-click folderisland in Applications, choose Open, then Open again. If it is still blocked, go to System Settings, Privacy and Security, and click Open Anyway.',q2:'Will it slow my computer down?',a2:'A full-resolution scene takes about half a second to draw, and only when an icon moves. The rest of the time it just waits.',q3:'What happens when I move an icon?',a3:"Within a few seconds the scene is regrown so the island sits under the icon's new spot.",q4:'Does it work with more than one display?',a4:'Right now it draws for your main display. Support for extra displays is planned.',q5:'How do I remove it?',a5:'Turn off "Start at login", then delete the app. Your previous wallpaper can be picked again in your system settings.',
 dlH:'Give your icons somewhere to live',macReq:'For Apple silicon Macs (M1 or newer). The first time, right-click folderisland in Applications and choose Open, then Open again. After that it starts normally.',winReq:'For 64-bit Windows 10 and 11. No admin rights needed. If Windows shows "Windows protected your PC", click More info, then Run anyway.',foot:'Made for desktops that deserve a holiday.',soon:'The Windows version is coming soon.',
-sc:{atoll:['Atoll','Sand islands in a turquoise sea'],cloud:['Cloud Meadow','Clouds drifting over green fields'],ember:['Ember','Cooled rock in flowing lava'],topo:['Contour','A topographic map, icons as hills'],zen:['Zen Garden','Mossy stones, gravel raked around them'],neon:['Neon','Glowing contour lines on a night sky']}},
-ms:{navScenes:'Scene',navFeatures:'Ciri',navFaq:'Soalan',h1:'Setiap ikon di desktop anda dapat pulaunya sendiri.',lead:'folderisland membaca kedudukan ikon anda dan menumbuhkan scene di sekelilingnya: pasir, terumbu, awan atau kerikil yang disisir. Alih ikon, pulaunya ikut.',dlMac:'Muat turun untuk Mac',dlWin:'Muat turun untuk Windows',meta:'Percuma · kesemua 6 scene · tiada akaun',mFile:'Fail',mEdit:'Sunting',mView:'Lihat',hint:'Seret ikon untuk alih pulaunya',
+sc:{isles:['Archipelago','Jungle islands scattered across a deep sea'],peaks:['Mountains','Snowy peaks, forests and alpine lakes'],terraces:['Rice Terraces','Paddy terraces following every hill'],glacier:['Glacier','Ice sheets and floes in a polar sea'],atoll:['Atoll','Sand islands in a turquoise sea'],cloud:['Cloud Meadow','Clouds drifting over green fields'],ember:['Ember','Cooled rock in flowing lava'],topo:['Contour','A topographic map, icons as hills'],zen:['Zen Garden','Mossy stones, gravel raked around them'],neon:['Neon','Glowing contour lines on a night sky']}},
+ms:{navScenes:'Scene',navFeatures:'Ciri',navFaq:'Soalan',h1:'Setiap ikon di desktop anda dapat pulaunya sendiri.',lead:'folderisland membaca kedudukan ikon anda dan menumbuhkan scene di sekelilingnya: pulau hutan, gunung bersalji, sawah bertingkat atau kerikil yang disisir. Alih ikon, pulaunya ikut.',dlMac:'Muat turun untuk Mac',dlWin:'Muat turun untuk Windows',meta:'Percuma · kesemua 10 scene · tiada akaun',mFile:'Fail',mEdit:'Sunting',mView:'Lihat',hint:'Seret ikon untuk alih pulaunya',
 howH:'Tiga langkah, lebih kurang seminit',howSub:'Tiada akaun dan tiada skrin tetapan. Ia berjalan senyap di latar belakang.',s1h:'Pasang',s1p:'Seret ke Applications di Mac, atau jalankan pemasang di Windows.',s2h:'Kongsi kedudukan ikon',s2p:'Ia hanya minta kedudukan ikon, tiada yang lain. Nama dan kandungan fail tidak pernah keluar dari komputer anda.',s3h:'Pilih scene',s3p:'Scene tumbuh di sekeliling ikon dalam kira-kira setengah saat, pada resolusi penuh skrin anda.',
-scH:'Enam scene, setiap satu dilukis ikut susunan anda',scSub:'Ikon yang sama memberi gambar berbeza dalam setiap scene, dan seed baharu mengubah setiap pantai. Klik satu untuk cuba di atas.',
+scH:'Sepuluh scene, setiap satu dilukis ikut susunan anda',scSub:'Ikon yang sama memberi gambar berbeza dalam setiap scene, dan seed baharu mengubah setiap pantai. Klik satu untuk cuba di atas.',
 ftH:'Kecil, peribadi dan pantas',ftSub:'Dibina untuk duduk di latar belakang tanpa disedari, sehingga anda melihat desktop.',f1h:'Ikut ikon anda',f1p:'Disemak setiap beberapa saat. Bila ikon dialih, scene ditumbuhkan semula di tempat baharunya.',f2h:'Kedudukan sahaja',f2p:'Ia membaca koordinat, bukan nama atau kandungan fail. Tiada apa dimuat naik.',f3h:'Resolusi penuh',f3p:'Dilukis ikut saiz tepat skrin anda, jadi Retina dan 4K kekal tajam.',f4h:'Mac dan Windows',f4p:'Satu enjin untuk kedua-duanya. Scene anda nampak sama di mana-mana.',f5h:'Bermula semasa log masuk',f5p:'Hidupkan sekali dan ia kemas kini wallpaper anda dengan sendiri.',f6h:'Variasi tanpa had',f6p:'Tukar seed atau saiz pulau untuk dapat pantai baharu bila-bila masa.',
 fqH:'Soalan lazim',q0:'Betul ke percuma?',a0:'Ya. Semua scene, di Mac dan Windows, tanpa akaun, tanpa tempoh percubaan dan tanpa iklan.',q1:'Bolehkah ia lihat fail saya?',a1:'Tidak. Ia hanya minta kedudukan x dan y setiap ikon desktop daripada sistem. Nama, kandungan dan yang lain kekal di tempatnya.',q6:'macOS kata ia tak dapat semak app ini. Selamatkah?',a6:'App ini percuma dan tidak dijual melalui App Store, jadi macOS minta anda sahkan pada kali pertama. Klik kanan folderisland dalam Applications, pilih Open, kemudian Open sekali lagi. Jika masih dihalang, pergi ke Tetapan Sistem, Privasi & Keselamatan, dan klik Open Anyway.',q2:'Adakah ia melambatkan komputer?',a2:'Satu scene resolusi penuh mengambil kira-kira setengah saat untuk dilukis, dan hanya bila ikon dialih. Selebihnya ia cuma menunggu.',q3:'Apa jadi bila saya alih ikon?',a3:'Dalam beberapa saat scene ditumbuhkan semula supaya pulau berada di bawah tempat baharu ikon itu.',q4:'Bolehkah ia guna lebih dari satu skrin?',a4:'Buat masa ini ia melukis untuk skrin utama. Sokongan skrin tambahan sedang dirancang.',q5:'Bagaimana nak buang?',a5:'Matikan "Bermula semasa log masuk", kemudian padam app. Wallpaper lama boleh dipilih semula dalam tetapan sistem.',
 dlH:'Beri ikon anda tempat untuk tinggal',macReq:'Untuk Mac Apple silicon (M1 atau lebih baharu). Kali pertama, klik kanan folderisland dalam Applications, pilih Open, kemudian Open sekali lagi. Selepas itu ia dibuka seperti biasa.',winReq:'Untuk Windows 10 dan 11 (64-bit). Tidak perlu hak admin. Jika Windows papar "Windows protected your PC", klik More info, kemudian Run anyway.',foot:'Untuk desktop yang layak bercuti.',soon:'Versi Windows akan datang tidak lama lagi.',
-sc:{atoll:['Atol','Pulau pasir di laut toska'],cloud:['Awan Padang','Awan terapung atas ladang hijau'],ember:['Bara','Batu sejuk dalam aliran lava'],topo:['Kontur','Peta topografi, ikon jadi bukit'],zen:['Taman Zen','Batu berlumut, kerikil disisir di sekeliling'],neon:['Neon','Garis kontur bercahaya di langit malam']}}};
-const IDS=['atoll','cloud','ember','topo','zen','neon'],BG={atoll:'#0a5280',cloud:'#6fae55',ember:'#7a160c',topo:'#c7dce4',zen:'#e0dbcf',neon:'#0c0e26'};
+sc:{isles:['Kepulauan','Pulau hutan tropika bertaburan di laut dalam'],peaks:['Pergunungan','Puncak bersalji, hutan dan tasik gunung'],terraces:['Sawah Bertingkat','Teres padi mengikut setiap bukit'],glacier:['Glasier','Kepingan ais di laut kutub'],atoll:['Atol','Pulau pasir di laut toska'],cloud:['Awan Padang','Awan terapung atas ladang hijau'],ember:['Bara','Batu sejuk dalam aliran lava'],topo:['Kontur','Peta topografi, ikon jadi bukit'],zen:['Taman Zen','Batu berlumut, kerikil disisir di sekeliling'],neon:['Neon','Garis kontur bercahaya di langit malam']}}};
+const IDS=['isles','peaks','terraces','glacier','atoll','cloud','ember','topo','zen','neon'],BG={isles:'#0e4a7a',peaks:'#4f7a42',terraces:'#7fae4e',glacier:'#10283a',atoll:'#0a5280',cloud:'#6fae55',ember:'#7a160c',topo:'#c7dce4',zen:'#e0dbcf',neon:'#0c0e26'};
 let lang='en';try{lang=localStorage.getItem('fi-lang')||((navigator.language||'').startsWith('ms')?'ms':'en')}catch(_){}
 const $=id=>document.getElementById(id);
 
@@ -235,10 +236,11 @@ const T=.42,U=300,SEED=7;
 function mkBuf(c,w,h){c.width=w;c.height=h;const ctx=c.getContext('2d'),img=ctx.createImageData(w,h),n=new Float32Array(w*h),m=new Float32Array(w*h),k=U/w;
   for(let y=0,i=0;y<h;y++)for(let x=0;x<w;x++,i++){const u=x*k/U*7,v=y*k/U*7;n[i]=fbm(u,v,SEED);m[i]=fbm(u*1.7+20,v*1.7,SEED+9)}
   return {w,h,k,ctx,img,px:img.data,n,m,f:new Float32Array(w*h)}}
-function field(B,icons){const {w,h,k,f,n}=B,r=U*.075,inv=1/(r*r),P=icons.map(o=>[o.x*U,o.y*h*k]);
+function field(B,icons){const {w,h,k,f,n}=B,r=U*.075,inv=1/(r*r),P=icons.map(o=>[o.x*U,o.y*h*k]);B.P=P;B.hs=null;
   for(let y=0,i=0;y<h;y++)for(let x=0;x<w;x++,i++){const X=x*k,Y=y*k;let s=0;for(const p of P){const dx=X-p[0],dy=Y-p[1],e=(dx*dx+dy*dy)*inv;if(e<9)s+=Math.exp(-e)}f[i]=s+(n[i]-.5)*(.22+.5*Math.min(s,1))}}
 const GR=[[118,182,88],[98,164,76],[146,196,106],[86,150,70]];
 function paint(B,sc,thr,t){
+  if(TER[sc])return paintT(B,sc,thr,t);
   const {w,h,k,f,n,m,px}=B,ox=Math.max(1,Math.round(3.6/k)),oy=Math.max(1,Math.round(6/k)),gs=U/14,lw=Math.max(.35,k*.9),HU=h*k;
   for(let y=0,i=0,o=0;y<h;y++)for(let x=0;x<w;x++,i++,o+=4){
     const X=x*k,Y=y*k,fi=f[i],d=fi-thr,nn=n[i],mm=m[i],sh=x>=ox&&y>=oy&&f[i-ox-oy*w]-thr>0;let r,g,b;
@@ -281,13 +283,63 @@ function paint(B,sc,thr,t){
     px[o]=r;px[o+1]=g;px[o+2]=b;px[o+3]=255}
   B.ctx.putImageData(B.img,0,0)}
 
+/* ---------- terrain scenes (hillshaded; same maths as the desktop app) ---------- */
+const TER={isles:1,peaks:1,terraces:1,glacier:1},ZS={peaks:15,terraces:9,glacier:12,isles:11},S7=SEED;
+const mc=(a,b,q)=>[mix(a[0],b[0],q),mix(a[1],b[1],q),mix(a[2],b[2],q)];
+function heights(B,sc){const {w,h,k,f,n,m,P}=B,hg=B.hg||(B.hg=new Float32Array(w*h)),r=U*.075,inv=1/(r*r);
+  for(let y=0,i=0;y<h;y++)for(let x=0;x<w;x++,i++){const X=x*k,Y=y*k,u=X/U*7,v=Y/U*7,fi=f[i];let H;
+    if(sc==='isles'){H=fi+(fbm(u*3.1,v*3.1,S7+21)-.5)*.2*sm(-.1,.35,fi-T)+sm(.64,.74,fbm(u*1.9+40,v*1.9,S7+31))*.6*(1-sm(0,.3,fi))}
+    else if(sc==='peaks'){let big=0;for(const p of P){const dx=X-p[0],dy=Y-p[1],e=(dx*dx+dy*dy)*inv/5;if(e<9)big+=Math.exp(-e)}
+      const u2=u*1.25+m[i]*.55,v2=v*1.25+n[i]*.55,r1=1-Math.abs(2*fbm(u2,v2,S7+11)-1),r2=1-Math.abs(2*fbm(u2*2.6,v2*2.6,S7+12)-1),bg=Math.min(big,1.2);
+      H=bg*.62+fi*.32+(r1*r1*.72+r2*r2*.14-.4)*(.16+.55*bg)}
+    else if(sc==='terraces')H=fi+(fbm(u*.9,v*.9,S7+13)-.5)*.8+(n[i]-.5)*.2;
+    else H=fi+(fbm(u*3,v*3,S7+17)-.5)*.1;
+    hg[i]=H}
+  B.hs=sc}
+function paintT(B,sc,thr,t){
+  if(B.hs!==sc)heights(B,sc);
+  const {w,h,k,n,m,px,hg}=B,zs=ZS[sc],lx=-.55,ly=-.62,lz=.56,ln=Math.hypot(lx,ly,lz),off=thr-T;
+  for(let y=0,i=0,o=0;y<h;y++)for(let x=0;x<w;x++,i++,o+=4){
+    const X=x*k,Y=y*k,nn=n[i],mm=m[i],x0=x>0?x-1:x,x1=x<w-1?x+1:x,y0=y>0?y-1:y,y1=y<h-1?y+1:y,
+      gx=(hg[y*w+x1]-hg[y*w+x0])/((x1-x0||1)*k),gy=(hg[y1*w+x]-hg[y0*w+x])/((y1-y0||1)*k),
+      nx=-gx*zs,ny=-gy*zs,LF=((nx*lx+ny*ly+lz)/(Math.hypot(nx,ny,1)*ln))/(lz/ln),H=hg[i]-off;let c;
+    if(sc==='isles'){const e=H-T,lf=cl(LF,.35,1.6);
+      if(e<0){const q=sm(0,.5,-e);c=q<.45?mc([70,200,196],[18,112,156],q/.45):mc([18,112,156],[10,44,92],(q-.45)/.55);
+        const wv=Math.sin(X*.12+nn*14+t*.9)*Math.sin(Y*.1-nn*11-t*.7),ca=Math.sin((X+Y)*.45+nn*11+t*1.8)*Math.sin((X-Y)*.33-t*1.3),tt=wv*5*q+ca*9*(1-q);
+        c=[c[0]+tt,c[1]+tt*1.3,c[2]+tt*1.2];const fl=mix(lf,1,Math.max(q,.4));c=[c[0]*fl,c[1]*fl,c[2]*fl];
+        const fo=-.03-.016*(1+Math.sin(X*.15+nn*9+t*2.2));if(e>fo)c=mc(c,[244,252,250],Math.min(1,(e-fo)/.012))}
+      else{const be=.045+(mm-.5)*.05,cn=fbm(X/U*70,Y/U*70,S7+41);let j=mc([34,92,46],[92,150,64],sm(.3,.75,cn));j=mc(j,[40,78,44],sm(.3,.9,e)*.6);
+        if(e>.7&&mm>.55)j=mc(j,[118,112,100],Math.min(1,(mm-.55)*8));c=mc([242,224,174],j,sm(be,be+.03,e));if(e<.012)c=mc(c,[196,176,128],.6);
+        const l=lf*(.9+.2*cn);c=[c[0]*l,c[1]*l,c[2]*l]}}
+    else if(sc==='peaks'){const e=H,lf=cl(LF,.25,1.7),tex=fbm(X/U*60,Y/U*60,S7+43),lake=-.14+(mm-.5)*.08;
+      if(e<lake){const q=sm(0,.12,lake-e);c=mc([70,130,150],[30,74,104],q);const s=Math.sin(X*.6+nn*20+t)*3;c=[c[0]+s,c[1]+s,c[2]+s];if(lake-e<.008)c=mc(c,[200,220,210],.5)}
+      else{const me=mc([118,158,76],[150,176,92],sm(.3,.8,mm)),fo=mc([36,74,46],[62,102,58],tex),ro=mc([112,102,94],[150,140,128],tex),fz=.05+(nn-.5)*.2;
+        c=mc(me,fo,sm(fz,fz+.08,e)*sm(.25,.6,tex+.15));c=mc(c,ro,sm(.6,.72,e+(tex-.5)*.15));const sl=.98+(nn-.5)*.2-(lf-1)*.1;c=mc(c,[242,246,250],sm(sl,sl+.06,e))}
+      const sn=c[2]>230;c=[c[0]*lf,c[1]*lf,c[2]*lf];if(sn&&lf<1)c=mc(c,[140,162,196],(1-lf)*.5)}
+    else if(sc==='terraces'){const e=H,lf=cl(LF,.45,1.5),q=e*15,st=Math.floor(q),fr=q-st,rg=Math.floor(fbm(X/U*5,Y/U*5,S7+51)*4),pk=hash(st,rg,S7+52),gr=(hash(x,y,S7+53)-.5)*10;
+      if(pk<.2){const s=Math.sin((X-Y)*.8+nn*30+t)*4;c=[160+s,196+s,204+s]}else if(pk<.55)c=[128+gr,178+gr,74];else if(pk<.86)c=[92+gr,146+gr,62];else c=[204+gr,180+gr,98];
+      const gq=Math.max(Math.hypot(gx,gy)*15,1e-4),up=(1-fr)/gq,dn=fr/gq;let wall=up<.55;
+      if(wall)c=mc([126,104,66],[92,76,50],1-up/.55);else if(dn<.3)c=mc(c,[186,176,124],.75);
+      if(pk>=.2&&!wall){const rw=Math.sin(fr*Math.PI*12);c=[c[0]-rw*5,c[1]-rw*6,c[2]-rw*3]}
+      const d2=e-T-.22;wall=wall&&d2<=0;
+      if(d2>0){const cn=fbm(X/U*60,Y/U*60,S7+41);c=mc(c,mc([30,82,40],[74,130,58],sm(.3,.75,cn)),sm(0,.03,d2))}
+      const l=lf*(wall?.85:1);c=[c[0]*l,c[1]*l,c[2]*l]}
+    else{const e=H-T,lf=cl(LF,.4,1.4),fl=fbm(X/U*22+7,Y/U*22,S7+61),fl2=vn(X/U*80,Y/U*80,S7+62);
+      if(e>0){c=mc([214,230,240],[246,250,252],sm(0,.5,e));c=[c[0]*lf,c[1]*lf,c[2]*(lf*.85+.15)];
+        if(Math.abs(Math.sin(nn*44+mm*13))<.045&&e>.07)c=mc(c,[92,150,190],.75);if(e<.02)c=mc(c,[120,186,210],.7)}
+      else{const q=sm(0,.22,-e);c=mc([70,170,186],[14,38,58],q);const wv=Math.sin(X*.1+nn*12+t*.6)*Math.sin(Y*.13-mm*9)*4;c=[c[0]+wv,c[1]+wv,c[2]+wv];
+        const near=1-sm(.04,.4,-e),fv=fl*.75+fl2*.25+near*.12;
+        if(fv>.7&&e<-.03)c=mc(c,mc([196,218,230],[240,246,250],sm(.71,.8,fv)),sm(.7,.71,fv));else if(fv>.675&&e<-.03)c=mc(c,[64,144,168],.55)}}
+    px[o]=c[0];px[o+1]=c[1];px[o+2]=c[2];px[o+3]=255}
+  B.ctx.putImageData(B.img,0,0)}
+
 /* ---------- hero desktop ---------- */
 const desk=$('desk'),cv=$('cv'),layer=$('layer');
 const GL={folder:'<svg viewBox="0 0 64 52"><path d="M4 9a4 4 0 0 1 4-4h15l6 6h27a4 4 0 0 1 4 4v29a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4z" fill="#4aa6e8"/><path d="M4 18a3 3 0 0 1 3-3h50a3 3 0 0 1 3 3v26a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4z" fill="#86cdf6"/></svg>',
   doc:'<svg viewBox="0 0 48 60"><path d="M5 2h27l13 13v41a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z" fill="#fff"/><path d="M32 2v13h13z" fill="#d6dce1"/><path d="M10 22h20M10 28h28" stroke="#c4ccd2" stroke-width="2"/><rect x="9" y="38" width="22" height="11" rx="2" fill="#e5483b"/></svg>',
   img:'<svg viewBox="0 0 60 48"><rect x="2" y="2" width="56" height="44" rx="4" fill="#fff"/><rect x="5" y="5" width="50" height="38" rx="2" fill="#8ccbea"/><path d="M5 43l16-18 10 11 8-7 16 14z" fill="#3f8f5a"/><circle cx="44" cy="15" r="5" fill="#ffd35a"/></svg>'};
 const icons=[{x:.92,y:.15,k:'folder',n:'Projects'},{x:.92,y:.33,k:'doc',n:'Invoice.pdf'},{x:.92,y:.51,k:'img',n:'Screenshot.png'},{x:.92,y:.69,k:'folder',n:'Music'},{x:.2,y:.3,k:'folder',n:'Design'},{x:.38,y:.72,k:'img',n:'Holiday.jpg'},{x:.6,y:.42,k:'doc',n:'Resume.pdf'}];
-let scene='zen',B=null,growAt=0,dirty=true;
+let scene='isles',B=null,growAt=0,dirty=true;
 const anim=!matchMedia('(prefers-reduced-motion: reduce)').matches;
 layer.innerHTML=icons.map((o,j)=>`<div class="ico" data-j="${j}" style="left:${o.x*100}%;top:${o.y*100}%">${GL[o.k]}<span>${o.n}</span></div>`).join('');
 function resize(){const r=desk.getBoundingClientRect();if(!r.width)return;const s=Math.max(1.5,Math.sqrt(r.width*r.height/110000)),w=Math.round(r.width/s),h=Math.round(r.height/s);if(B&&B.w===w&&B.h===h)return;B=mkBuf(cv,w,h);field(B,icons);dirty=true}
@@ -332,7 +384,7 @@ document.addEventListener('click',e=>{const a=e.target.closest('.dl-btn');if(!a)
   if(url){a.href=url;return}
   if(a.closest('#download')){e.preventDefault();const el=$('toast');el.textContent=L[lang].soon;el.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>el.classList.remove('on'),2200)}});
 
-applyLang(lang);setInterval(tick,20000);setScene('zen');resize();requestAnimationFrame(frame);
+applyLang(lang);setInterval(tick,20000);setScene('isles');resize();requestAnimationFrame(frame);
 }
 </script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "3f82e454941f4650bc1e9729ea8a648c"}'></script><!-- End Cloudflare Web Analytics -->
